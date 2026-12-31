@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Calculator Hub (ALL VERSIONS)</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 15%, #34316b, transparent 40%),
+        radial-gradient(circle at 85% 85%, #153e59, transparent 40%),
+        #090d1b;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.logo span {
+    color: #9985ff;
+}
+
+.subtitle {
+    color: #aab1cc;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: rgba(25, 31, 53, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+    backdrop-filter: blur(15px);
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #929bbd;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: grid;
+    gap: 15px;
+}
+
+.calc-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    background: #272e4b;
+    border: 1px solid #394264;
+    transition: .25s;
+}
+
+.calc-btn:hover {
+    transform: translateY(-4px);
+    background: #35345f;
+    border-color: #9280ff;
+    box-shadow: 0 10px 30px #7664ff30;
+}
+
+.calc-info {
+    text-align: left;
+}
+
+.calc-info h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.calc-info p {
+    font-size: 12px;
+    color: #a3abc6;
+}
+
+.arrow {
+    font-size: 24px;
+    color: #a99aff;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #78819e;
+}
+
+@media(max-width:450px) {
+    .logo {font-size:30px}
+    .card {padding:20px}
+    .calc-btn {padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">NOVA <span>CALC</span></div>
+
+    <p class="subtitle">
+        Your smart calculation workspace
+    </p>
+
+    <div class="card">
+
+        <h2>Choose Your Calculator</h2>
+
+        <p class="description">
+            Select a calculator to get started.
+        </p>
+
+        <div class="buttons">
+
+            <a href="https://ro-moon.github.io/nova-calculator/cal1.html"
+               class="calc-btn">
+                <div class="calc-info">
+                    <h3>Calculator 01</h3>
+                    <p>Basic Calculator</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="https://ro-moon.github.io/nova-calculator/cal2.html"
+               class="calc-btn">
+                <div class="calc-info">
+                    <h3>Calculator 02</h3>
+                    <p>Scientific Calculator</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="https://ro-moon.github.io/nova-calculator/cal3.html"
+               class="calc-btn">
+                <div class="calc-info">
+                    <h3>Calculator 03</h3>
+                    <p>Advanced Scientific Calculator</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        THANKS FOR USING.
+    </div>
+
+</div>
+
+</body>
+</html>
