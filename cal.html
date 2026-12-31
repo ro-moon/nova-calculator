@@ -1,0 +1,127 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Scientific Calculator</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --calc-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --btn-bg: #334155;
+            --btn-hover: #475569;
+            --text-color: #f8fafc;
+            --display-bg: #0f172a;
+            --op-color: #fbbf24;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+        }
+
+        .calculator-container {
+            background-color: var(--calc-bg);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 360px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .display-area {
+            background-color: var(--display-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: right;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+
+        #upper-display {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            min-height: 1.2rem;
+            margin-bottom: 5px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        #main-display {
+            font-size: 2rem;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 15px 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: var(--btn-bg);
+            color: var(--text-color);
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-operator {
+            color: var(--op-color);
+            font-weight: bold;
+        }
+
+        .btn-special {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .btn-equal {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            grid-column: span 2;
+            font-weight: bold;
+        }
+
+        .btn-equal:hover {
+            background-color: #7dd3fc;
+        }
+
+        .btn-clear {
+            color: #f87171;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-container">
+        <div class="display-area">
+            <div
