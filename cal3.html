@@ -1,1 +1,453 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Scientific Calculator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at top left,#29365e,#090d1b 65%);font-family:Segoe UI,sans-serif;color:white}
+.calculator{width:100%;max-width:470px;padding:22px;background:#191f35;border:1px solid #343b5c;border-radius:25px;box-shadow:0 25px 70px #0009}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:22px;font-weight:800}.logo span{color:#9b87ff}
+button{border:0;border-radius:11px;padding:12px 5px;background:#29314d;color:#e5e8ff;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.3)}
+.mode{background:#39345f;color:#bbaaff;padding:9px 17px}
+.display{background:#101426;border-radius:16px;padding:17px;margin-bottom:14px;min-height:115px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.previous{color:#8b93b1;font-size:13px;min-height:20px}
+.current{font-size:30px;font-weight:600;white-space:nowrap;overflow-x:auto}
+.variables{background:#101426;padding:13px;border-radius:14px;margin-bottom:14px}
+.variable-header{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1px;color:#929bbd;margin-bottom:10px}
+.variable-header button{padding:5px 10px;background:#65334b;color:#ff9cba;font-size:11px}
+.variable-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.variable-grid button{display:flex;justify-content:space-between;align-items:center;color:#b9aaff;background:#292f4b}
+.variable-grid small{font-size:10px;color:#aab1c9}
+.assignment{display:flex;gap:7px;margin-top:10px}
+.assignment select,.assignment input{min-width:0;background:#1d2540;border:1px solid #343b5c;color:white;padding:10px;border-radius:8px}
+.assignment select{width:55px}.assignment input{flex:1}
+.assignment button{background:#5144a2;padding:9px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scientific{margin-bottom:12px}
+.scientific button{background:#242b47;color:#a99cff;font-size:13px}
+.operator{background:#39345f;color:#b9aaff}
+.clear{background:#65334b;color:#ff9cba}
+.equal{background:linear-gradient(135deg,#7764ff,#a45aff);color:white}
+.solve{grid-column:span 4;background:linear-gradient(135deg,#087f85,#25b9a7);color:white;font-size:15px}
+.zero{grid-column:span 2}
+.history{margin-top:17px;border-top:1px solid #343954;padding-top:13px}
+.history-title{display:flex;justify-content:space-between;color:#929bbd;font-size:12px;margin-bottom:8px}
+.history-title button{padding:5px 9px;font-size:10px}
+#history{max-height:120px;overflow:auto;font-size:12px;color:#b2b9d1}
+.history-item{padding:7px 0;border-bottom:1px solid #292f45;overflow-wrap:anywhere}
+.solver-panel{margin-top:13px;background:#101426;border-radius:13px;padding:13px}
+.solver-panel label{font-size:12px;color:#929bbd;display:block;margin-bottom:8px}
+.solver-row{display:flex;gap:7px}
+.solver-row input{flex:1;min-width:0;background:#202945;border:1px solid #414a70;color:white;padding:11px;border-radius:8px}
+.solver-row button{background:#087f85;padding:10px 13px}
+#solverResult{font-size:13px;color:#80e6d2;margin-top:10px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:380px){.calculator{padding:14px}.current{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="calculator">
+<div class="header">
+<div class="logo">NOVA <span>CALC</span></div>
+<button class="mode" id="mode">DEG</button>
+</div>
+
+<div class="display">
+<div class="previous" id="previous">Scientific Calculator</div>
+<div class="current" id="display">0</div>
+</div>
+
+<div class="variables">
+<div class="variable-header">
+<span>VARIABLE MEMORY</span>
+<button onclick="clearVariables()">CLR</button>
+</div>
+<div class="variable-grid" id="variableGrid"></div>
+<div class="assignment">
+<select id="variableSelect">
+<option>x</option><option>y</option><option>z</option>
+<option>A</option><option>B</option><option>C</option>
+</select>
+<input id="variableValue" placeholder="Value or expression">
+<button onclick="assignFromInput()">SET</button>
+</div>
+</div>
+
+<div class="grid scientific">
+<button onclick="scientific('sin')">sin</button>
+<button onclick="scientific('cos')">cos</button>
+<button onclick="scientific('tan')">tan</button>
+<button onclick="scientific('sqrt')">√</button>
+<button onclick="scientific('asin')">sin⁻¹</button>
+<button onclick="scientific('acos')">cos⁻¹</button>
+<button onclick="scientific('atan')">tan⁻¹</button>
+<button onclick="scientific('square')">x²</button>
+<button onclick="scientific('log')">log</button>
+<button onclick="scientific('ln')">ln</button>
+<button onclick="scientific('cube')">x³</button>
+<button onclick="scientific('factorial')">x!</button>
+<button onclick="insert('π')">π</button>
+<button onclick="insert('e')">e</button>
+<button onclick="insert('^')">xʸ</button>
+<button onclick="scientific('percent')">%</button>
+</div>
+
+<div class="grid">
+<button class="clear" onclick="clearAll()">AC</button>
+<button onclick="backspace()">DEL</button>
+<button onclick="insert('(')">(</button>
+<button onclick="insert(')')">)</button>
+<button onclick="insert('7')">7</button>
+<button onclick="insert('8')">8</button>
+<button onclick="insert('9')">9</button>
+<button class="operator" onclick="insert('/')">÷</button>
+<button onclick="insert('4')">4</button>
+<button onclick="insert('5')">5</button>
+<button onclick="insert('6')">6</button>
+<button class="operator" onclick="insert('*')">×</button>
+<button onclick="insert('1')">1</button>
+<button onclick="insert('2')">2</button>
+<button onclick="insert('3')">3</button>
+<button class="operator" onclick="insert('-')">−</button>
+<button class="zero" onclick="insert('0')">0</button>
+<button onclick="insert('.')">.</button>
+<button class="operator" onclick="insert('+')">+</button>
+<button class="equal" onclick="calculate()">=</button>
+<button class="solve" onclick="solveEquation()">SOLVE EQUATION =</button>
+</div>
+
+<div class="solver-panel">
+<label>EQUATION SOLVER · ENTER EQUATION AND UNKNOWN</label>
+<div class="solver-row">
+<input id="equationInput" placeholder="Example: 2x + 5 = 15">
+<button onclick="solveEquation()">SOLVE</button>
+</div>
+<div id="solverResult">Solutions will appear here.</div>
+</div>
+
+<div class="history">
+<div class="history-title">
+<span>CALCULATION HISTORY</span>
+<button onclick="clearHistory()">CLEAR</button>
+</div>
+<div id="history">Your calculations will appear here.</div>
+</div>
+</div>
+
+<script>
+const display=document.getElementById("display");
+const previous=document.getElementById("previous");
+const names=["x","y","z","A","B","C"];
+let variables={x:0,y:0,z:0,A:0,B:0,C:0};
+let expression="",degrees=true;
+
+try{
+const saved=JSON.parse(localStorage.getItem("novaVariables"));
+if(saved)names.forEach(n=>{if(Number.isFinite(saved[n]))variables[n]=saved[n]});
+}catch(e){}
+
+function fmt(n){
+if(!Number.isFinite(n))throw Error("Math error");
+return Number(n.toPrecision(12)).toString();
+}
+function update(){display.textContent=expression||"0"}
+function insert(v){expression+=v;update()}
+function clearAll(){expression="";previous.textContent="Scientific Calculator";update()}
+function backspace(){expression=expression.slice(0,-1);update()}
+
+document.getElementById("mode").onclick=()=>{
+degrees=!degrees;
+document.getElementById("mode").textContent=degrees?"DEG":"RAD";
+};
+
+function renderVariables(){
+const grid=document.getElementById("variableGrid");
+grid.replaceChildren();
+names.forEach(n=>{
+const b=document.createElement("button");
+const label=document.createElement("span");
+const value=document.createElement("small");
+label.textContent=n;
+value.textContent=fmt(variables[n]);
+b.append(label,value);
+b.onclick=()=>insert(n);
+grid.appendChild(b);
+});
+}
+function saveVariables(){
+localStorage.setItem("novaVariables",JSON.stringify(variables));
+renderVariables();
+}
+function clearVariables(){
+names.forEach(n=>variables[n]=0);
+saveVariables();
+}
+
+function tokenize(input,unknown=null){
+const tokens=[];
+let i=0;
+while(i<input.length){
+let rest=input.slice(i),c=input[i];
+if(/\s/.test(c)){i++;continue}
+let m=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+if(m){tokens.push({type:"number",value:Number(m[0])});i+=m[0].length;continue}
+if(c==="π"||c==="e"){tokens.push({type:"number",value:c==="π"?Math.PI:Math.E});i++;continue}
+if(names.includes(c)){
+tokens.push({type:"number",value:c===unknown?0:variables[c]});
+i++;continue;
+}
+if("+-*/^()".includes(c)){tokens.push({type:c});i++;continue}
+throw Error("Invalid character: "+c);
+}
+const result=[];
+tokens.forEach(t=>{
+const p=result[result.length-1];
+if(p&&(p.type==="number"||p.type===")")&&(t.type==="number"||t.type==="("))result.push({type:"*"});
+result.push(t);
+});
+return result;
+}
+
+function evaluate(input,unknown=null){
+const t=tokenize(input,unknown);let pos=0;
+function peek(){return t[pos]}
+function primary(){
+const a=peek();
+if(!a)throw Error("Incomplete expression");
+if(a.type==="number"){pos++;return a.value}
+if(a.type==="("){
+pos++;let v=add();
+if(peek()?.type!==")")throw Error("Missing )");
+pos++;return v;
+}
+throw Error("Expected number");
+}
+function unary(){
+if(peek()?.type==="+"){pos++;return unary()}
+if(peek()?.type==="-"){pos++;return -unary()}
+return primary();
+}
+function power(){
+let v=unary();
+if(peek()?.type==="^"){pos++;v=Math.pow(v,power())}
+return v;
+}
+function mul(){
+let v=power();
+while(peek()&&["*","/"].includes(peek().type)){
+let op=t[pos++].type,r=power();
+v=op==="*"?v*r:v/r;
+}
+return v;
+}
+function add(){
+let v=mul();
+while(peek()&&["+","-"].includes(peek().type)){
+let op=t[pos++].type,r=mul();
+v=op==="+"?v+r:v-r;
+}
+return v;
+}
+let r=add();
+if(pos!==t.length||!Number.isFinite(r))throw Error("Invalid expression");
+return r;
+}
+function safeCalculate(s){return evaluate(s)}
+
+function addHistory(exp,result){
+const h=document.getElementById("history");
+if(h.textContent.includes("appear here"))h.textContent="";
+const item=document.createElement("div");
+item.className="history-item";
+item.textContent=exp+" = "+result;
+h.prepend(item);
+}
+function clearHistory(){
+document.getElementById("history").textContent="Your calculations will appear here.";
+}
+
+function calculate(){
+try{
+if(!expression.trim())return;
+const m=expression.match(/^\s*([xyzABC])\s*=\s*(.+)$/);
+if(m){
+const value=safeCalculate(m[2]);
+variables[m[1]]=value;saveVariables();
+previous.textContent=m[1]+" = "+fmt(value);
+addHistory(expression,fmt(value));
+expression=fmt(value);update();return;
+}
+const r=safeCalculate(expression);
+previous.textContent=expression+" =";
+addHistory(expression,fmt(r));
+expression=fmt(r);update();
+}catch(e){
+display.textContent="Math Error";
+previous.textContent=e.message;
+expression="";
+}
+}
+
+function assignFromInput(){
+const name=document.getElementById("variableSelect").value;
+const field=document.getElementById("variableValue");
+try{
+const value=safeCalculate(field.value);
+variables[name]=value;saveVariables();
+previous.textContent=name+" = "+fmt(value);
+addHistory(name+" = "+field.value,fmt(value));
+expression=fmt(value);update();field.value="";
+}catch(e){previous.textContent="Invalid assignment"}
+}
+
+function factorial(n){
+if(!Number.isInteger(n)||n<0||n>170)throw Error("Invalid factorial");
+let r=1;for(let i=2;i<=n;i++)r*=i;return r;
+}
+function scientific(type){
+try{
+if(!expression)return;
+const x=safeCalculate(expression);
+const angle=degrees?x*Math.PI/180:x;
+const out=n=>degrees?n*180/Math.PI:n;
+let r;
+switch(type){
+case"sin":r=Math.sin(angle);break;
+case"cos":r=Math.cos(angle);break;
+case"tan":
+if(Math.abs(Math.cos(angle))<1e-12)throw Error();
+r=Math.tan(angle);break;
+case"asin":if(Math.abs(x)>1)throw Error();r=out(Math.asin(x));break;
+case"acos":if(Math.abs(x)>1)throw Error();r=out(Math.acos(x));break;
+case"atan":r=out(Math.atan(x));break;
+case"sqrt":if(x<0)throw Error();r=Math.sqrt(x);break;
+case"square":r=x*x;break;
+case"cube":r=x*x*x;break;
+case"log":if(x<=0)throw Error();r=Math.log10(x);break;
+case"ln":if(x<=0)throw Error();r=Math.log(x);break;
+case"factorial":r=factorial(x);break;
+case"percent":r=x/100;break;
+}
+previous.textContent=type+"("+x+")";
+addHistory(type+"("+x+")",fmt(r));
+expression=fmt(r);update();
+}catch(e){
+display.textContent="Math Error";
+previous.textContent="Invalid operation";
+expression="";
+}
+}
+
+/* EQUATION SOLVER
+   Solves equations numerically using bisection.
+   Supports linear and many nonlinear equations.
+*/
+function solveEquation(){
+const input=document.getElementById("equationInput").value.trim();
+const output=document.getElementById("solverResult");
+
+try{
+const parts=input.split("=");
+if(parts.length!==2)throw Error("Enter one equation using =");
+
+const left=parts[0],right=parts[1];
+const unknown=names.find(n=>
+new RegExp(n==="x"?"x":n).test(left+" "+right)
+);
+
+if(!unknown)throw Error("Include an unknown variable: x, y, z, A, B or C");
+
+// The other variables retain their stored values.
+function f(value){
+const old=variables[unknown];
+variables[unknown]=value;
+try{return safeCalculate(left)-safeCalculate(right)}
+finally{variables[unknown]=old}
+}
+
+const roots=[];
+const min=-100000;
+const max=100000;
+const steps=10000;
+let px=min,py=f(px);
+
+for(let i=1;i<=steps;i++){
+const x=min+(max-min)*i/steps;
+const y=f(x);
+
+if(!Number.isFinite(y)){px=x;py=y;continue}
+
+if(Math.abs(py)<1e-10)roots.push(px);
+
+if(py*y<0){
+let a=px,b=x,fa=py;
+for(let j=0;j<70;j++){
+const mid=(a+b)/2;
+const fm=f(mid);
+if(Math.abs(fm)<1e-12){a=b=mid;break}
+if(fa*fm<=0)b=mid;
+else{a=mid;fa=fm}
+}
+roots.push((a+b)/2);
+}
+px=x;py=y;
+}
+
+if(Math.abs(py)<1e-10)roots.push(px);
+
+// Numerical scanning can miss tangent/even-multiplicity roots.
+// Report only the roots actually found.
+const unique=[...new Set(roots.map(v=>Number(v.toPrecision(8))))];
+
+if(!unique.length){
+throw Error("No sign-changing real root found in the search range. Try another equation or method.");
+}
+
+unique.forEach((root,i)=>{
+variables[unknown]=root;
+});
+
+saveVariables();
+
+const solutions=unique.map((root,i)=>
+unknown+" = "+fmt(root)
+);
+
+output.innerHTML="";
+solutions.forEach(s=>{
+const line=document.createElement("div");
+line.textContent="✓ "+s+" (saved)";
+output.appendChild(line);
+});
+
+previous.textContent="Equation solved: "+input;
+expression=fmt(unique[0]);
+update();
+addHistory(input,"Solutions: "+unique.map(fmt).join(", "));
+
+}catch(e){
+output.textContent="⚠ "+e.message;
+}
+}
+
+document.addEventListener("keydown",e=>{
+if(["INPUT","SELECT"].includes(e.target.tagName)){
+if(e.key==="Enter"&&e.target.id==="variableValue")assignFromInput();
+if(e.key==="Enter"&&e.target.id==="equationInput")solveEquation();
+return;
+}
+if(/^[0-9.]$/.test(e.key)||["+","-","*","/","(",")","^"].includes(e.key))insert(e.key);
+else if(e.key==="Enter"||e.key==="="){e.preventDefault();calculate()}
+else if(e.key==="Backspace")backspace();
+else if(e.key==="Escape")clearAll();
+});
+
+renderVariables();
+update();
+</script>
+</body>
+</html>
