@@ -1,127 +1,425 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus Scientific Calculator</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --calc-bg: #1e293b;
-            --accent-color: #38bdf8;
-            --btn-bg: #334155;
-            --btn-hover: #475569;
-            --text-color: #f8fafc;
-            --display-bg: #0f172a;
-            --op-color: #fbbf24;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Scientific Calculator</title>
 
-        body {
-            background-color: var(--bg-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text-color);
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .calculator-container {
-            background-color: var(--calc-bg);
-            padding: 25px;
-            border-radius: 30px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            width: 360px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, #26345c, #101322 55%, #090b14);
+    color: white;
+}
 
-        .display-area {
-            background-color: var(--display-bg);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: right;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
-            border: 1px solid #334155;
-        }
+.calculator {
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+    border-radius: 28px;
+    background: rgba(24, 29, 49, .92);
+    border: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
 
-        #upper-display {
-            font-size: 0.9rem;
-            color: #94a3b8;
-            min-height: 1.2rem;
-            margin-bottom: 5px;
-            overflow: hidden;
-            white-space: nowrap;
-        }
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
 
-        #main-display {
-            font-size: 2rem;
-            font-weight: 600;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .button-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
+.logo span {
+    color: #8b7cff;
+}
 
-        button {
-            border: none;
-            border-radius: 12px;
-            padding: 15px 5px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background-color: var(--btn-bg);
-            color: var(--text-color);
-            font-weight: 500;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+.mode {
+    background: #292d48;
+    color: #a99cff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
 
-        button:hover {
-            background-color: var(--btn-hover);
-            transform: translateY(-2px);
-        }
+.display {
+    background: #101426;
+    padding: 20px;
+    border-radius: 18px;
+    min-height: 120px;
+    margin-bottom: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
 
-        button:active {
-            transform: translateY(0);
-        }
+.previous {
+    color: #8189a7;
+    font-size: 14px;
+    min-height: 20px;
+}
 
-        .btn-operator {
-            color: var(--op-color);
-            font-weight: bold;
-        }
+.current {
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    overflow-x: auto;
+    white-space: nowrap;
+}
 
-        .btn-special {
-            color: var(--accent-color);
-            font-size: 0.9rem;
-        }
+.scientific, .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
 
-        .btn-equal {
-            background-color: var(--accent-color);
-            color: var(--bg-color);
-            grid-column: span 2;
-            font-weight: bold;
-        }
+.scientific {
+    margin-bottom: 15px;
+}
 
-        .btn-equal:hover {
-            background-color: #7dd3fc;
-        }
+button {
+    border: none;
+    border-radius: 13px;
+    padding: 15px 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e5e8ff;
+    background: #292f4b;
+    cursor: pointer;
+    transition: .2s;
+}
 
-        .btn-clear {
-            color: #f87171;
-        }
-    </style>
+button:hover {
+    filter: brightness(1.3);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.scientific button {
+    background: #242b47;
+    color: #a99cff;
+    font-size: 14px;
+}
+
+.operator {
+    background: #34345e;
+    color: #b9aaff;
+}
+
+.clear {
+    background: #65334b;
+    color: #ff9cba;
+}
+
+.equal {
+    background: linear-gradient(135deg, #7764ff, #a45aff);
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.history {
+    margin-top: 22px;
+    border-top: 1px solid #343954;
+    padding-top: 15px;
+}
+
+.history-title {
+    color: #858da9;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#history {
+    max-height: 90px;
+    overflow-y: auto;
+    font-size: 13px;
+    color: #b2b9d1;
+}
+
+.history-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #292f45;
+}
+
+@media(max-width: 400px) {
+    .calculator { padding: 17px; }
+    button { padding: 13px 3px; }
+    .current { font-size: 28px; }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="calculator-container">
-        <div class="display-area">
-            <div
+<div class="calculator">
+
+    <div class="header">
+        <div class="logo">NOVA <span>CALC</span></div>
+        <button class="mode" onclick="toggleMode()" id="mode">DEG</button>
+    </div>
+
+    <div class="display">
+        <div class="previous" id="previous">Scientific Calculator</div>
+        <div class="current" id="display">0</div>
+    </div>
+
+    <div class="scientific">
+        <button onclick="scientific('sin')">sin</button>
+        <button onclick="scientific('cos')">cos</button>
+        <button onclick="scientific('tan')">tan</button>
+        <button onclick="scientific('sqrt')">√</button>
+
+        <button onclick="scientific('asin')">sin⁻¹</button>
+        <button onclick="scientific('acos')">cos⁻¹</button>
+        <button onclick="scientific('atan')">tan⁻¹</button>
+        <button onclick="scientific('square')">x²</button>
+
+        <button onclick="scientific('log')">log</button>
+        <button onclick="scientific('ln')">ln</button>
+        <button onclick="scientific('cube')">x³</button>
+        <button onclick="scientific('factorial')">x!</button>
+
+        <button onclick="insert('Math.PI')">π</button>
+        <button onclick="insert('Math.E')">e</button>
+        <button onclick="insert('**')">xʸ</button>
+        <button onclick="scientific('percent')">%</button>
+    </div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearAll()">AC</button>
+        <button onclick="backspace()">DEL</button>
+        <button onclick="insert('(')">(</button>
+        <button onclick="insert(')')">)</button>
+
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button class="operator" onclick="insert('/')">÷</button>
+
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button class="operator" onclick="insert('*')">×</button>
+
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button class="operator" onclick="insert('-')">−</button>
+
+        <button class="zero" onclick="insert('0')">0</button>
+        <button onclick="insert('.')">.</button>
+        <button class="operator" onclick="insert('+')">+</button>
+
+        <button class="equal" style="grid-column:span 4"
+        onclick="calculate()">=</button>
+    </div>
+
+    <div class="history">
+        <div class="history-title">CALCULATION HISTORY</div>
+        <div id="history">Your calculations will appear here.</div>
+    </div>
+
+</div>
+
+<script>
+let expression = "";
+let degrees = true;
+
+const display = document.getElementById("display");
+const previous = document.getElementById("previous");
+
+function update() {
+    display.textContent = expression || "0";
+}
+
+function insert(value) {
+    expression += value;
+    update();
+}
+
+function clearAll() {
+    expression = "";
+    previous.textContent = "Scientific Calculator";
+    update();
+}
+
+function backspace() {
+    expression = expression.slice(0, -1);
+    update();
+}
+
+function toggleMode() {
+    degrees = !degrees;
+    document.getElementById("mode").textContent =
+        degrees ? "DEG" : "RAD";
+}
+
+function factorial(n) {
+    if (!Number.isInteger(n) || n < 0 || n > 170)
+        throw new Error("Invalid factorial");
+
+    let result = 1;
+    for (let i = 2; i <= n; i++) result *= i;
+    return result;
+}
+
+function safeCalculate(input) {
+    // Only permit arithmetic expressions and Math constants.
+    if (!/^[0-9+\-*/().\sMathPIE]+$/.test(input))
+        throw new Error("Invalid expression");
+
+    if (!/^(?:[\d\s.+\-*/()]|Math\.(?:PI|E))*$/.test(input))
+        throw new Error("Invalid expression");
+
+    const result = Function('"use strict"; return (' +
+        input + ')')();
+
+    if (!Number.isFinite(result))
+        throw new Error("Math error");
+
+    return result;
+}
+
+function calculate() {
+    try {
+        if (!expression) return;
+
+        const result = safeCalculate(expression);
+
+        previous.textContent = expression + " =";
+        addHistory(expression, result);
+
+        expression = String(Number(result.toPrecision(12)));
+        update();
+
+    } catch {
+        display.textContent = "Error";
+        expression = "";
+    }
+}
+
+function scientific(type) {
+    try {
+        if (!expression) return;
+
+        let x = safeCalculate(expression);
+        let result;
+
+        const angle = degrees ? x * Math.PI / 180 : x;
+        const fromAngle = value =>
+            degrees ? value * 180 / Math.PI : value;
+
+        switch(type) {
+            case "sin": result = Math.sin(angle); break;
+            case "cos": result = Math.cos(angle); break;
+            case "tan": result = Math.tan(angle); break;
+
+            case "asin":
+                if (x < -1 || x > 1) throw new Error();
+                result = fromAngle(Math.asin(x));
+                break;
+
+            case "acos":
+                if (x < -1 || x > 1) throw new Error();
+                result = fromAngle(Math.acos(x));
+                break;
+
+            case "atan":
+                result = fromAngle(Math.atan(x));
+                break;
+
+            case "sqrt":
+                if (x < 0) throw new Error();
+                result = Math.sqrt(x);
+                break;
+
+            case "square": result = x ** 2; break;
+            case "cube": result = x ** 3; break;
+
+            case "log":
+                if (x <= 0) throw new Error();
+                result = Math.log10(x);
+                break;
+
+            case "ln":
+                if (x <= 0) throw new Error();
+                result = Math.log(x);
+                break;
+
+            case "factorial":
+                result = factorial(x);
+                break;
+
+            case "percent":
+                result = x / 100;
+                break;
+        }
+
+        previous.textContent = type + "(" + x + ")";
+        addHistory(type + "(" + x + ")", result);
+
+        expression = String(Number(result.toPrecision(12)));
+        update();
+
+    } catch {
+        display.textContent = "Math Error";
+        expression = "";
+    }
+}
+
+function addHistory(exp, result) {
+    const history = document.getElementById("history");
+
+    if (history.textContent.includes("appear here"))
+        history.textContent = "";
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+    item.textContent = exp + " = " + result;
+
+    history.prepend(item);
+}
+
+document.addEventListener("keydown", e => {
+    if (/^[0-9.]$/.test(e.key) ||
+        ["+", "-", "*", "/", "(", ")"].includes(e.key)) {
+        insert(e.key);
+    } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        calculate();
+    } else if (e.key === "Backspace") {
+        backspace();
+    } else if (e.key === "Escape") {
+        clearAll();
+    }
+});
+
+</script>
+</body>
+</html>
